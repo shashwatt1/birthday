@@ -1,0 +1,272 @@
+:root {
+    --primary: #ff9a9e;
+    --secondary: #fad0c4;
+    --accent: #a18cd1;
+    --gold: #f6d365;
+    --text: #4a4a4a;
+    --glass: rgba(255, 255, 255, 0.25);
+    --bg-gradient: linear-gradient(120deg, #fccb90 0%, #d57eeb 100%);
+}
+
+[data-theme="dark"] {
+    --text: #f0f0f0;
+    --glass: rgba(0, 0, 0, 0.3);
+    --bg-gradient: linear-gradient(120deg, #243949 0%, #517fa4 100%);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg-gradient);
+    background-attachment: fixed;
+    color: var(--text);
+    overflow-x: hidden;
+    min-height: 100vh;
+    transition: background 0.5s ease;
+}
+
+.stars-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+nav {
+    padding: 20px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.icon-btn {
+    background: var(--glass);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    margin-left: 10px;
+    transition: transform 0.3s ease;
+}
+
+.icon-btn:hover {
+    transform: scale(1.1);
+}
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 50px;
+}
+
+.hero {
+    text-align: center;
+    padding-top: 20px;
+}
+
+.input-group input {
+    background: var(--glass);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    padding: 10px 20px;
+    border-radius: 25px;
+    outline: none;
+    font-size: 1rem;
+    color: var(--text);
+    text-align: center;
+    backdrop-filter: blur(5px);
+    margin-bottom: 20px;
+}
+
+.glitter-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(3rem, 10vw, 5rem);
+    background: linear-gradient(to right, #ff9a9e, #fad0c4, #f6d365, #a18cd1);
+    
+    /* Standard property first */
+    background-clip: text; 
+    
+    /* Vendor prefix for Chrome/Safari compatibility */
+    -webkit-background-clip: text; 
+    
+    -webkit-text-fill-color: transparent;
+    animation: shine 3s infinite linear;
+    background-size: 200%;
+}
+
+@keyframes shine {
+    to { background-position: 200%; }
+}
+
+#display-name {
+    font-size: 2rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+}
+
+.countdown {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    justify-content: center;
+}
+
+.time-block {
+    background: var(--glass);
+    padding: 15px;
+    border-radius: 15px;
+    min-width: 70px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.time-block span {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.time-block p {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+}
+
+.card-container {
+    perspective: 1500px;
+}
+
+.birthday-card {
+    width: 300px;
+    height: 400px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+}
+
+.birthday-card.open {
+    transform: rotateY(-160deg);
+}
+
+.card-front, .card-inside {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    text-align: center;
+}
+
+.card-front {
+    background: white;
+    z-index: 2;
+}
+
+.card-cover {
+    border: 8px double var(--primary);
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 15px;
+}
+
+.cake-icon {
+    font-size: 5rem;
+    margin-bottom: 20px;
+}
+
+.card-inside {
+    background: #fff;
+    transform: rotateY(180deg);
+    z-index: 1;
+}
+
+.card-inside h3 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.card-inside p {
+    line-height: 1.6;
+    font-size: 0.9rem;
+}
+
+.card-footer {
+    margin-top: 20px;
+    font-size: 1.5rem;
+}
+
+.main-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(255, 154, 158, 0.4);
+    transition: all 0.3s ease;
+}
+
+.main-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(255, 154, 158, 0.6);
+}
+
+#canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.floating-emoji {
+    position: fixed;
+    font-size: 1.5rem;
+    pointer-events: none;
+    z-index: -1;
+    animation: floatUp 5s linear forwards;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+@media (max-width: 480px) {
+    .birthday-card {
+        width: 260px;
+        height: 360px;
+    }
+    .glitter-text { font-size: 3.5rem; }
+    .countdown { gap: 8px; }
+    .time-block { padding: 10px; min-width: 60px; }
+}

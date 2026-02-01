@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="stars-container" id="stars"></div>
+    <div class="floating-elements" id="floating-elements"></div>
+
+    <nav>
+        <div class="controls">
+            <button id="music-toggle" class="icon-btn">🎵</button>
+            <button id="theme-toggle" class="icon-btn">🌓</button>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="input-group">
+                <input type="text" id="name-input" placeholder="Enter Name..." maxlength="15">
+            </div>
+            <h1 class="glitter-text">Happy Birthday</h1>
+            <h2 id="display-name">Celebrant!</h2>
+            <div class="countdown" id="countdown">
+                <div class="time-block"><span id="days">00</span><p>Days</p></div>
+                <div class="time-block"><span id="hours">00</span><p>Hours</p></div>
+                <div class="time-block"><span id="minutes">00</span><p>Mins</p></div>
+                <div class="time-block"><span id="seconds">00</span><p>Secs</p></div>
+            </div>
+        </section>
+
+        <section class="card-section">
+            <div class="card-container">
+                <div class="birthday-card" id="card">
+                    <div class="card-front">
+                        <div class="card-cover">
+                            <span class="cake-icon">🎂</span>
+                            <p>Tap to Open</p>
+                        </div>
+                    </div>
+                    <div class="card-inside">
+                        <h3>A Special Wish!</h3>
+                        <p id="card-message">May your year be filled with endless joy, laughter, and all the magic you deserve! Keep shining bright. ❤️</p>
+                        <div class="card-footer">✨✨✨</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="actions">
+            <button id="surprise-btn" class="main-btn">Trigger Surprise! 🎊</button>
+        </section>
+    </main>
+
+    <canvas id="canvas"></canvas>
+    
+    <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
